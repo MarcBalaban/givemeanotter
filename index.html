@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Otter Image</title>
+  <style>
+    body {
+      margin:0;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: white;
+    }
+    #btn {
+      background: red;
+      color: white;
+      border: none;
+      padding: 20px 40px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    #imgContainer {
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform: translate(-50%, -50%);
+      display:none;
+    }
+    #imgContainer img {
+      max-width:90vw;
+      max-height:80vh;
+    }
+  </style>
+</head>
+<body>
+  <button id="btn">Give Me An Otter!</button>
+  <div id="imgContainer"><img id="otterImg" src="" alt="Random Otter" /></div>
+
+  <script>
+    const btn = document.getElementById('btn');
+    const imgContainer = document.getElementById('imgContainer');
+    const img = document.getElementById('otterImg');
+
+    function showImage() {
+      // build a random-parameter to avoid caching
+      const rand = Math.floor(Math.random()*1000000);
+      const url = `https://loremflickr.com/800/600/otter?random=${rand}`;
+      imgContainer.style.display = 'none';
+      img.src = url;
+
+      img.onload = () => {
+        imgContainer.style.display = 'block';
+        // after 10 seconds hide it
+        setTimeout(() => {
+          imgContainer.style.display = 'none';
+        }, 3000);
+      };
+      img.onerror = () => {
+        // fallback to Picsum if error
+        const fallbackUrl = `https://picsum.photos/800/600?random=${rand}`;
+        img.src = fallbackUrl;
+      };
+    }
+
+    btn.addEventListener('click', showImage);
+  </script>
+</body>
+</html>
